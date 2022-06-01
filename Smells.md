@@ -95,7 +95,23 @@ Manual flattening of complex model
 
 Flattening of complex model with naming similar internal properties should be done by `IncludeMember` call.
 
-The smell is in progree.
+Example:
+```csharp
+    public class TestProfile : Profile
+    {
+        CreateMap<InputObject, OutputObject>()
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.User.Name))
+            .ForMember(dest => dest.SureName, opt => opt.MapFrom(src => src.User.SureName));
+    }
+```
+Fix:
+```csharp
+    public class TestProfile : Profile
+    {
+        CreateMap<InputObject, OutputObject>()
+            .IncludeMembers(src => src.User);
+    }
+```
 ### AMA0006
 Manual flattening of naming similar complex model
 
